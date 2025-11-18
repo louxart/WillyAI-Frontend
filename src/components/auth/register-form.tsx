@@ -3,10 +3,10 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { useActionState, useEffect } from "react";
+import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
-import { register } from "@/lib/actions";
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 
 import { Button } from "@/components/ui/button";
 import {
@@ -29,13 +29,10 @@ const registerSchema = z.object({
 
 type RegisterFormValues = z.infer<typeof registerSchema>;
 
-const initialState = {
-  error: "",
-};
-
 export function RegisterForm() {
   const { toast } = useToast();
-  const [state, formAction, isPending] = useActionState(register, initialState);
+  const router = useRouter();
+  const [isPending, setIsPending] = useState(false);
 
   const form = useForm<RegisterFormValues>({
     resolver: zodResolver(registerSchema),
@@ -46,21 +43,25 @@ export function RegisterForm() {
     },
   });
 
-  useEffect(() => {
-    if (state?.error) {
+  const onSubmit = (values: RegisterFormValues) => {
+    setIsPending(true);
+    // Simulate API call
+    setTimeout(() => {
+      // In a real app, you'd create a user
+      console.log("Registration successful for:", values);
       toast({
-        variant: "destructive",
-        title: "Registration Failed",
-        description: state.error,
+        title: "Registration Successful",
+        description: "Redirecting to your dashboard.",
       });
-    }
-  }, [state, toast]);
+      router.push("/dashboard");
+    }, 1000);
+  };
 
   return (
     <Card>
       <CardContent className="p-6">
         <Form {...form}>
-          <form onSubmit={form.handleSubmit((values) => formAction(values))} className="space-y-6">
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
             <FormField
               control={form.control}
               name="name"

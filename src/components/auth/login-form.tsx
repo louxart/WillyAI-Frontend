@@ -3,10 +3,10 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { useActionState, useEffect } from "react";
+import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
-import { login } from "@/lib/actions";
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 
 import { Button } from "@/components/ui/button";
 import {
@@ -28,13 +28,10 @@ const loginSchema = z.object({
 
 type LoginFormValues = z.infer<typeof loginSchema>;
 
-const initialState = {
-  error: "",
-};
-
 export function LoginForm() {
   const { toast } = useToast();
-  const [state, formAction, isPending] = useActionState(login, initialState);
+  const router = useRouter();
+  const [isPending, setIsPending] = useState(false);
 
   const form = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
@@ -43,22 +40,26 @@ export function LoginForm() {
       password: "",
     },
   });
-
-  useEffect(() => {
-    if (state?.error) {
+  
+  const onSubmit = (values: LoginFormValues) => {
+    setIsPending(true);
+    // Simulate API call
+    setTimeout(() => {
+      // In a real app, you'd validate credentials
+      console.log("Login successful with:", values);
       toast({
-        variant: "destructive",
-        title: "Login Failed",
-        description: state.error,
+        title: "Login Successful",
+        description: "Redirecting to your dashboard.",
       });
-    }
-  }, [state, toast]);
+      router.push("/dashboard");
+    }, 1000);
+  };
 
   return (
     <Card>
       <CardContent className="p-6">
         <Form {...form}>
-          <form onSubmit={form.handleSubmit((values) => formAction(values))} className="space-y-6">
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
             <FormField
               control={form.control}
               name="email"
