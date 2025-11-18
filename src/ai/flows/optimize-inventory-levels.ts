@@ -35,7 +35,13 @@ export type OptimizeInventoryLevelsInput = z.infer<
   typeof OptimizeInventoryLevelsInputSchema
 >;
 
-const OptimizeInventoryLevelsOutputSchema = z.record(z.string()).describe('A record of product names with their optimal inventory levels and rationale.');
+const OptimizeInventoryLevelsOutputSchema = z.array(
+    z.object({
+        productName: z.string().describe('The name of the product.'),
+        recommendation: z.string().describe('The optimal inventory level and rationale for this product.')
+    })
+).describe('An array of products with their optimal inventory levels and rationale.');
+
 
 export type OptimizeInventoryLevelsOutput = z.infer<
   typeof OptimizeInventoryLevelsOutputSchema
@@ -67,7 +73,7 @@ const prompt = ai.definePrompt({
 
   Consider factors such as minimizing waste, maximizing profits, and avoiding stockouts. Provide a brief rationale for each suggested inventory level.
 
-  Return a record of product names with their optimal inventory levels and rationale, in JSON format.`,
+  Return an array of objects, where each object contains the productName and the recommendation (optimal inventory level and rationale), in JSON format.`,
 });
 
 const optimizeInventoryLevelsFlow = ai.defineFlow(

@@ -94,18 +94,18 @@ export function InventoryOptimizationClient() {
             )}
             {!loading && recommendations && (
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                {Object.entries(recommendations).map(([product, recommendation]) => (
-                  <Card key={product}>
+                {recommendations.map((rec) => (
+                  <Card key={rec.productName}>
                     <CardHeader className="flex flex-row items-center gap-4 space-y-0">
                       <div className="grid gap-1">
-                        <CardTitle>{product}</CardTitle>
+                        <CardTitle>{rec.productName}</CardTitle>
                         <CardDescription>Recomendación</CardDescription>
                       </div>
                     </CardHeader>
                     <CardContent>
                       <div className="flex items-start gap-4 text-sm">
                         <Lightbulb className="h-5 w-5 flex-shrink-0 text-primary" />
-                        <p className="text-muted-foreground">{recommendation}</p>
+                        <p className="text-muted-foreground">{rec.recommendation}</p>
                       </div>
                     </CardContent>
                   </Card>
