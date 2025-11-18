@@ -22,9 +22,9 @@ import { Card, CardContent } from "@/components/ui/card";
 import { UserPlus } from "lucide-react";
 
 const registerSchema = z.object({
-  name: z.string().min(1, { message: "Name is required." }),
-  email: z.string().email({ message: "Please enter a valid email." }),
-  password: z.string().min(6, { message: "Password must be at least 6 characters." }),
+  name: z.string().min(1, { message: "El nombre es obligatorio." }),
+  email: z.string().email({ message: "Por favor, introduce un email válido." }),
+  password: z.string().min(6, { message: "La contraseña debe tener al menos 6 caracteres." }),
 });
 
 type RegisterFormValues = z.infer<typeof registerSchema>;
@@ -45,13 +45,13 @@ export function RegisterForm() {
 
   const onSubmit = (values: RegisterFormValues) => {
     setIsPending(true);
-    // Simulate API call
+    // Simula una llamada a la API
     setTimeout(() => {
-      // In a real app, you'd create a user
-      console.log("Registration successful for:", values);
+      // En una aplicación real, crearías un usuario
+      console.log("Registro exitoso para:", values);
       toast({
-        title: "Registration Successful",
-        description: "Redirecting to your dashboard.",
+        title: "Registro Exitoso",
+        description: "Redirigiendo a tu dashboard.",
       });
       router.push("/dashboard");
     }, 1000);
@@ -67,7 +67,7 @@ export function RegisterForm() {
               name="name"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Name</FormLabel>
+                  <FormLabel>Nombre</FormLabel>
                   <FormControl>
                     <Input placeholder="John Doe" {...field} />
                   </FormControl>
@@ -82,7 +82,7 @@ export function RegisterForm() {
                 <FormItem>
                   <FormLabel>Email</FormLabel>
                   <FormControl>
-                    <Input placeholder="john.doe@example.com" {...field} />
+                    <Input placeholder="john.doe@ejemplo.com" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -93,7 +93,7 @@ export function RegisterForm() {
               name="password"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Password</FormLabel>
+                  <FormLabel>Contraseña</FormLabel>
                   <FormControl>
                     <Input type="password" placeholder="••••••••" {...field} />
                   </FormControl>
@@ -103,7 +103,7 @@ export function RegisterForm() {
             />
             <Button type="submit" className="w-full" disabled={isPending}>
               <UserPlus className="mr-2 h-4 w-4" />
-              {isPending ? "Registering..." : "Register"}
+              {isPending ? "Registrando..." : "Registrarse"}
             </Button>
             <p className="text-center text-sm text-muted-foreground">
               ¿Ya tienes una cuenta?{' '}

@@ -123,7 +123,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
                   src={userAvatar.imageUrl}
                   width={40}
                   height={40}
-                  alt="User Avatar"
+                  alt="Avatar de Usuario"
                   data-ai-hint={userAvatar.imageHint}
                   className="overflow-hidden rounded-full"
                 />}

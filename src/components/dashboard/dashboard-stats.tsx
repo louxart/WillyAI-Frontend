@@ -3,27 +3,27 @@ import { DollarSign, ShoppingBag, Users, Activity } from "lucide-react";
 
 const stats = [
   {
-    title: "Today's Revenue",
+    title: "Ingresos de Hoy",
     value: "$4,055.00",
-    change: "+20.1% from last month",
+    change: "+20.1% desde el mes pasado",
     icon: DollarSign,
   },
   {
-    title: "Today's Sales",
+    title: "Ventas de Hoy",
     value: "+120",
-    change: "+180.1% from last month",
+    change: "+180.1% desde el mes pasado",
     icon: ShoppingBag,
   },
   {
-    title: "New Customers",
+    title: "Nuevos Clientes",
     value: "+32",
-    change: "+19% from last month",
+    change: "+19% desde el mes pasado",
     icon: Users,
   },
   {
-    title: "Avg. Sale Value",
+    title: "Valor Prom. de Venta",
     value: "$33.79",
-    change: "+2.2% from last month",
+    change: "+2.2% desde el mes pasado",
     icon: Activity,
   },
 ];

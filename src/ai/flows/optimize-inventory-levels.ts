@@ -1,11 +1,11 @@
 'use server';
 
 /**
- * @fileOverview Inventory optimization flow that suggests optimal inventory levels based on sales predictions.
+ * @fileOverview Flujo de optimización de inventario que sugiere niveles de inventario óptimos basados en predicciones de ventas.
  *
- * - optimizeInventoryLevels - A function that suggests optimal inventory levels.
- * - OptimizeInventoryLevelsInput - The input type for the optimizeInventoryLevels function.
- * - OptimizeInventoryLevelsOutput - The return type for the optimizeInventoryLevels function.
+ * - optimizeInventoryLevels - Una función que sugiere niveles de inventario óptimos.
+ * - OptimizeInventoryLevelsInput - El tipo de entrada para la función optimizeInventoryLevels.
+ * - OptimizeInventoryLevelsOutput - El tipo de retorno para la función optimizeInventoryLevels.
  */
 
 import {ai} from '@/ai/genkit';
@@ -14,21 +14,21 @@ import {z} from 'genkit';
 const OptimizeInventoryLevelsInputSchema = z.object({
   salesPredictions: z
     .record(z.number())
-    .describe('A record of monthly sales predictions for each product.'),
+    .describe('Un registro de predicciones de ventas mensuales para cada producto.'),
   currentInventoryLevels: z
     .record(z.number())
-    .describe('A record of current inventory levels for each product.'),
+    .describe('Un registro de los niveles de inventario actuales para cada producto.'),
   storageCapacity: z
     .number()
-    .describe('The total storage capacity available for all products.'),
+    .describe('La capacidad total de almacenamiento disponible para todos los productos.'),
   holdingCostPercentage: z
     .number()
     .describe(
-      'The cost of holding inventory, expressed as a percentage of the product value.'
+      'El costo de mantener el inventario, expresado como un porcentaje del valor del producto.'
     ),
   stockoutCost: z
     .number()
-    .describe('The estimated cost of running out of stock for a product.'),
+    .describe('El costo estimado de quedarse sin stock para un producto.'),
 });
 
 export type OptimizeInventoryLevelsInput = z.infer<
@@ -37,10 +37,10 @@ export type OptimizeInventoryLevelsInput = z.infer<
 
 const OptimizeInventoryLevelsOutputSchema = z.array(
     z.object({
-        productName: z.string().describe('The name of the product.'),
-        recommendation: z.string().describe('The optimal inventory level and rationale for this product.')
+        productName: z.string().describe('El nombre del producto.'),
+        recommendation: z.string().describe('El nivel de inventario óptimo y la justificación para este producto.')
     })
-).describe('An array of products with their optimal inventory levels and rationale.');
+).describe('Un array de productos con sus niveles de inventario óptimos y justificación.');
 
 
 export type OptimizeInventoryLevelsOutput = z.infer<
@@ -61,19 +61,19 @@ const prompt = ai.definePrompt({
   output: {
     schema: OptimizeInventoryLevelsOutputSchema,
   },
-  prompt: `You are an expert inventory optimization specialist.
+  prompt: `Eres un especialista experto en optimización de inventarios.
 
-  Given the following sales predictions, current inventory levels, storage capacity, holding cost percentage, and stockout cost, suggest optimal inventory levels for each product.
+  Dadas las siguientes predicciones de ventas, niveles de inventario actuales, capacidad de almacenamiento, porcentaje de costo de mantenimiento y costo de agotamiento de stock, sugiere niveles de inventario óptimos para cada producto.
 
-  Sales Predictions: {{{salesPredictions}}}
-  Current Inventory Levels: {{{currentInventoryLevels}}}
-  Storage Capacity: {{{storageCapacity}}}
-  Holding Cost Percentage: {{{holdingCostPercentage}}}
-  Stockout Cost: {{{stockoutCost}}}
+  Predicciones de Ventas: {{{salesPredictions}}}
+  Niveles de Inventario Actuales: {{{currentInventoryLevels}}}
+  Capacidad de Almacenamiento: {{{storageCapacity}}}
+  Porcentaje de Costo de Mantenimiento: {{{holdingCostPercentage}}}
+  Costo de Agotamiento de Stock: {{{stockoutCost}}}
 
-  Consider factors such as minimizing waste, maximizing profits, and avoiding stockouts. Provide a brief rationale for each suggested inventory level.
+  Considera factores como minimizar el desperdicio, maximizar las ganancias y evitar la falta de stock. Proporciona una breve justificación para cada nivel de inventario sugerido.
 
-  Return an array of objects, where each object contains the productName and the recommendation (optimal inventory level and rationale), in JSON format.`,
+  Devuelve un array de objetos, donde cada objeto contenga el nombre del producto (productName) y la recomendación (nivel de inventario óptimo y justificación), en formato JSON.`,
 });
 
 const optimizeInventoryLevelsFlow = ai.defineFlow(

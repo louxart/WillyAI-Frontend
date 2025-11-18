@@ -12,15 +12,15 @@ import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const PredictFutureSalesInputSchema = z.object({
-  historicalSalesData: z.string().describe('Historical sales data, each line should contains `month: number, sales: number`.'),
+  historicalSalesData: z.string().describe('Datos históricos de ventas, cada línea debe contener `mes: número, ventas: número`.'),
 });
 export type PredictFutureSalesInput = z.infer<typeof PredictFutureSalesInputSchema>;
 
 const PredictFutureSalesOutputSchema = z.object({
   salesPrediction: z
     .string()
-    .describe('Predicted sales per month, each line should contains `month: number, sales: number`.'),
-  summary: z.string().describe('Summary of sales trend.'),
+    .describe('Ventas predichas por mes, cada línea debe contener `mes: número, ventas: número`.'),
+  summary: z.string().describe('Resumen de la tendencia de ventas.'),
 });
 export type PredictFutureSalesOutput = z.infer<typeof PredictFutureSalesOutputSchema>;
 
@@ -32,9 +32,9 @@ const prompt = ai.definePrompt({
   name: 'predictFutureSalesPrompt',
   input: {schema: PredictFutureSalesInputSchema},
   output: {schema: PredictFutureSalesOutputSchema},
-  prompt: `You are an expert sales analyst. Please analyze the following historical sales data and predict future sales per month. Also provide a summary of sales trend.
+  prompt: `Eres un analista de ventas experto. Por favor, analiza los siguientes datos históricos de ventas y predice las ventas futuras por mes. También proporciona un resumen de la tendencia de ventas.
 
-Historical Sales Data:
+Datos Históricos de Ventas:
 {{historicalSalesData}}`,
 });
 

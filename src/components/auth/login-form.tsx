@@ -22,8 +22,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import { LogIn } from "lucide-react";
 
 const loginSchema = z.object({
-  email: z.string().email({ message: "Please enter a valid email." }),
-  password: z.string().min(1, { message: "Password is required." }),
+  email: z.string().email({ message: "Por favor, introduce un email válido." }),
+  password: z.string().min(1, { message: "La contraseña es obligatoria." }),
 });
 
 type LoginFormValues = z.infer<typeof loginSchema>;
@@ -43,13 +43,13 @@ export function LoginForm() {
   
   const onSubmit = (values: LoginFormValues) => {
     setIsPending(true);
-    // Simulate API call
+    // Simula una llamada a la API
     setTimeout(() => {
-      // In a real app, you'd validate credentials
-      console.log("Login successful with:", values);
+      // En una aplicación real, validarías las credenciales
+      console.log("Inicio de sesión exitoso con:", values);
       toast({
-        title: "Login Successful",
-        description: "Redirecting to your dashboard.",
+        title: "Inicio de Sesión Exitoso",
+        description: "Redirigiendo a tu dashboard.",
       });
       router.push("/dashboard");
     }, 1000);
@@ -67,7 +67,7 @@ export function LoginForm() {
                 <FormItem>
                   <FormLabel>Email</FormLabel>
                   <FormControl>
-                    <Input placeholder="admin@example.com" {...field} />
+                    <Input placeholder="admin@ejemplo.com" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -78,7 +78,7 @@ export function LoginForm() {
               name="password"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Password</FormLabel>
+                  <FormLabel>Contraseña</FormLabel>
                   <FormControl>
                     <Input type="password" placeholder="••••••••" {...field} />
                   </FormControl>
@@ -88,7 +88,7 @@ export function LoginForm() {
             />
             <Button type="submit" className="w-full" disabled={isPending}>
               <LogIn className="mr-2 h-4 w-4" />
-              {isPending ? "Logging in..." : "Login"}
+              {isPending ? "Iniciando sesión..." : "Iniciar Sesión"}
             </Button>
             <p className="text-center text-sm text-muted-foreground">
               ¿No tienes una cuenta?{' '}

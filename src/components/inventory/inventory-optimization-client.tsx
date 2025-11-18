@@ -34,7 +34,7 @@ export function InventoryOptimizationClient() {
       const result = await optimizeInventoryLevels(initialInput);
       setRecommendations(result);
     } catch (error) {
-      console.error("Error optimizing inventory:", error);
+      console.error("Error optimizando el inventario:", error);
     } finally {
       setLoading(false);
     }

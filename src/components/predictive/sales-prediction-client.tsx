@@ -15,7 +15,7 @@ type SalesData = { month: number; sales: number };
 
 const chartConfig = {
   sales: {
-    label: "Sales",
+    label: "Ventas",
     color: "hsl(var(--primary))",
   },
 };
@@ -34,7 +34,7 @@ export function SalesPredictionClient() {
       setPrediction(result);
       parsePredictionData(result.salesPrediction);
     } catch (error) {
-      console.error("Error predicting sales:", error);
+      console.error("Error prediciendo ventas:", error);
     } finally {
       setLoading(false);
     }
@@ -53,7 +53,7 @@ export function SalesPredictionClient() {
     setParsedPredictionData(salesData);
   };
   
-  const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const monthNames = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
   const chartData = parsedPredictionData.map(d => ({ ...d, monthName: monthNames[d.month - 1] }));
 
 
@@ -62,8 +62,8 @@ export function SalesPredictionClient() {
       <div className="lg:col-span-1">
         <Card>
           <CardHeader>
-            <CardTitle>Historical Data</CardTitle>
-            <CardDescription>Input your historical sales data, one month per line.</CardDescription>
+            <CardTitle>Datos Históricos</CardTitle>
+            <CardDescription>Introduce tus datos históricos de ventas, un mes por línea.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <Textarea
@@ -71,7 +71,7 @@ export function SalesPredictionClient() {
               onChange={(e) => setHistoricalData(e.target.value)}
               rows={15}
               className="font-mono text-sm"
-              placeholder="e.g., month: 1, sales: 25000"
+              placeholder="ej., mes: 1, ventas: 25000"
             />
             <Button onClick={handlePredict} disabled={loading} className="w-full">
               {loading ? (
@@ -79,7 +79,7 @@ export function SalesPredictionClient() {
               ) : (
                 <BrainCircuit className="mr-2 h-4 w-4" />
               )}
-              {loading ? "Analyzing..." : "Generate Prediction"}
+              {loading ? "Analizando..." : "Generar Predicción"}
             </Button>
           </CardContent>
         </Card>
@@ -88,9 +88,9 @@ export function SalesPredictionClient() {
       <div className="lg:col-span-2">
         <Card className="h-full">
           <CardHeader>
-            <CardTitle>AI-Powered Sales Forecast</CardTitle>
+            <CardTitle>Pronóstico de Ventas con IA</CardTitle>
             <CardDescription>
-              {prediction ? "Here are the predicted sales for the next period." : "Results of the analysis will be shown here."}
+              {prediction ? "Aquí están las ventas predichas para el próximo período." : "Los resultados del análisis se mostrarán aquí."}
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -105,12 +105,12 @@ export function SalesPredictionClient() {
             {!loading && prediction && (
               <div className="space-y-6">
                 <div>
-                  <h3 className="font-semibold text-lg">Trend Summary</h3>
+                  <h3 className="font-semibold text-lg">Resumen de Tendencia</h3>
                   <p className="text-muted-foreground">{prediction.summary}</p>
                 </div>
 
                 <div>
-                   <h3 className="font-semibold text-lg mb-2">Predicted Sales Chart</h3>
+                   <h3 className="font-semibold text-lg mb-2">Gráfico de Ventas Predichas</h3>
                    <ChartContainer config={chartConfig} className="h-[300px] w-full">
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={chartData} margin={{ top: 5, right: 20, left: -10, bottom: 5 }}>
@@ -130,8 +130,8 @@ export function SalesPredictionClient() {
             {!loading && !prediction && (
               <div className="flex h-[400px] flex-col items-center justify-center text-center text-muted-foreground">
                 <BrainCircuit className="h-16 w-16" />
-                <p className="mt-4 font-semibold">Ready for insights?</p>
-                <p>Enter your data and click "Generate Prediction" to start.</p>
+                <p className="mt-4 font-semibold">¿Listo para las predicciones?</p>
+                <p>Introduce tus datos y haz clic en "Generar Predicción" para empezar.</p>
               </div>
             )}
           </CardContent>

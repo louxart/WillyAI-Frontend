@@ -1,8 +1,8 @@
 import type { Product, Sale } from '@/lib/types';
 
 export const mockUser = {
-  name: 'Admin User',
-  email: 'admin@example.com',
+  name: 'Usuario Admin',
+  email: 'admin@ejemplo.com',
 };
 
 export const mockProducts: Product[] = [
@@ -68,15 +68,15 @@ export const mockDailySalesData = [
   { name: '6 PM', sales: 4 },
 ];
 
-export const mockHistoricalSalesData = `month: 1, sales: 25000
-month: 2, sales: 28000
-month: 3, sales: 32000
-month: 4, sales: 31000
-month: 5, sales: 35000
-month: 6, sales: 38000
-month: 7, sales: 42000
-month: 8, sales: 45000
-month: 9, sales: 43000
-month: 10, sales: 48000
-month: 11, sales: 55000
-month: 12, sales: 60000`;
+export const mockHistoricalSalesData = `mes: 1, ventas: 25000
+mes: 2, ventas: 28000
+mes: 3, ventas: 32000
+mes: 4, ventas: 31000
+mes: 5, ventas: 35000
+mes: 6, ventas: 38000
+mes: 7, ventas: 42000
+mes: 8, ventas: 45000
+mes: 9, ventas: 43000
+mes: 10, ventas: 48000
+mes: 11, ventas: 55000
+mes: 12, ventas: 60000`;

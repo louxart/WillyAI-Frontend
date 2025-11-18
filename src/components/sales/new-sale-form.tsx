@@ -60,14 +60,14 @@ export function NewSaleForm() {
     if (cart.length === 0) {
       toast({
         variant: "destructive",
-        title: "Empty Cart",
-        description: "Please add products to the cart before completing the sale.",
+        title: "Carrito Vacío",
+        description: "Por favor, añade productos al carrito antes de completar la venta.",
       });
       return;
     }
     toast({
-      title: "Sale Complete!",
-      description: `Total: $${total.toFixed(2)}. The sale has been recorded.`,
+      title: "¡Venta Completada!",
+      description: `Total: $${total.toFixed(2)}. La venta ha sido registrada.`,
     });
     setCart([]);
   }
@@ -77,11 +77,11 @@ export function NewSaleForm() {
       <div className="lg:col-span-2">
         <Card>
           <CardHeader>
-            <CardTitle>Products</CardTitle>
+            <CardTitle>Productos</CardTitle>
              <div className="relative">
               <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
               <Input
-                placeholder="Search products..."
+                placeholder="Buscar productos..."
                 className="pl-8"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
@@ -98,7 +98,7 @@ export function NewSaleForm() {
                       <p className="text-sm text-muted-foreground">${product.price.toFixed(2)}</p>
                     </div>
                     <div className="bg-primary p-2 text-center text-xs font-bold text-primary-foreground">
-                      ADD TO CART
+                      AÑADIR AL CARRITO
                     </div>
                   </Card>
                 ))}
@@ -111,7 +111,7 @@ export function NewSaleForm() {
       <div>
         <Card>
           <CardHeader>
-            <CardTitle>Current Order</CardTitle>
+            <CardTitle>Pedido Actual</CardTitle>
           </CardHeader>
           <CardContent>
             {cart.length > 0 ? (
@@ -119,10 +119,10 @@ export function NewSaleForm() {
                 <Table>
                   <TableHeader>
                     <TableRow>
-                      <TableHead>Product</TableHead>
-                      <TableHead>Qty</TableHead>
+                      <TableHead>Producto</TableHead>
+                      <TableHead>Cant.</TableHead>
                       <TableHead className="text-right">Total</TableHead>
-                      <TableHead><span className="sr-only">Actions</span></TableHead>
+                      <TableHead><span className="sr-only">Acciones</span></TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -154,8 +154,8 @@ export function NewSaleForm() {
             ) : (
              isClient && <div className="flex h-[400px] flex-col items-center justify-center text-center text-muted-foreground">
                 <ShoppingBag className="h-16 w-16" />
-                <p className="mt-4">Your cart is empty.</p>
-                <p>Click on products to add them.</p>
+                <p className="mt-4">Tu carrito está vacío.</p>
+                <p>Haz clic en los productos para añadirlos.</p>
               </div>
             )}
           </CardContent>
@@ -166,7 +166,7 @@ export function NewSaleForm() {
                 <span>${subtotal.toFixed(2)}</span>
               </div>
               <div className="flex justify-between">
-                <span>Taxes (8%)</span>
+                <span>Impuestos (8%)</span>
                 <span>${tax.toFixed(2)}</span>
               </div>
               <Separator />
@@ -177,7 +177,7 @@ export function NewSaleForm() {
             </div>
             <Button className="w-full" size="lg" onClick={handleCompleteSale}>
               <CreditCard className="mr-2 h-5 w-5" />
-              Complete Sale
+              Completar Venta
             </Button>
           </CardFooter>
         </Card>

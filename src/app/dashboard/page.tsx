@@ -8,7 +8,7 @@ export default function DashboardPage() {
     <div className="flex flex-col gap-8">
       <header>
         <h1 className="text-3xl font-bold tracking-tight">Dashboard</h1>
-        <p className="text-muted-foreground">Here's a look at your sales today.</p>
+        <p className="text-muted-foreground">Aquí tienes un resumen de tus ventas de hoy.</p>
       </header>
 
       <DashboardStats />
@@ -16,8 +16,8 @@ export default function DashboardPage() {
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
         <Card className="lg:col-span-2">
           <CardHeader>
-            <CardTitle>Today's Sales Overview</CardTitle>
-            <CardDescription>A summary of sales throughout the day.</CardDescription>
+            <CardTitle>Resumen de Ventas de Hoy</CardTitle>
+            <CardDescription>Un resumen de las ventas a lo largo del día.</CardDescription>
           </CardHeader>
           <CardContent className="pl-2">
             <DailySalesChart />
@@ -26,8 +26,8 @@ export default function DashboardPage() {
         
         <Card>
           <CardHeader>
-            <CardTitle>Recent Sales</CardTitle>
-            <CardDescription>A list of your most recent transactions.</CardDescription>
+            <CardTitle>Ventas Recientes</CardTitle>
+            <CardDescription>Una lista de tus transacciones más recientes.</CardDescription>
           </CardHeader>
           <CardContent>
             <RecentSales />

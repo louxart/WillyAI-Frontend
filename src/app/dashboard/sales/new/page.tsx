@@ -4,8 +4,8 @@ export default function NewSalePage() {
   return (
     <div className="flex flex-col gap-8">
       <header>
-        <h1 className="text-3xl font-bold tracking-tight">New Sale</h1>
-        <p className="text-muted-foreground">Create a new transaction for a customer.</p>
+        <h1 className="text-3xl font-bold tracking-tight">Nueva Venta</h1>
+        <p className="text-muted-foreground">Crea una nueva transacción para un cliente.</p>
       </header>
       <NewSaleForm />
     </div>
