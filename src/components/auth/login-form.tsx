@@ -6,6 +6,7 @@ import { z } from "zod";
 import { useActionState, useEffect } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { login } from "@/lib/actions";
+import Link from 'next/link';
 
 import { Button } from "@/components/ui/button";
 import {
@@ -57,7 +58,7 @@ export function LoginForm() {
     <Card>
       <CardContent className="p-6">
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(formAction)} className="space-y-6">
+          <form onSubmit={form.handleSubmit((values) => formAction(values))} className="space-y-6">
             <FormField
               control={form.control}
               name="email"
@@ -88,6 +89,12 @@ export function LoginForm() {
               <LogIn className="mr-2 h-4 w-4" />
               {isPending ? "Logging in..." : "Login"}
             </Button>
+            <p className="text-center text-sm text-muted-foreground">
+              ¿No tienes una cuenta?{' '}
+              <Link href="/" className="font-semibold text-primary hover:underline">
+                Regístrate
+              </Link>
+            </p>
           </form>
         </Form>
       </CardContent>

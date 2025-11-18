@@ -1,7 +1,7 @@
 import { Bot } from "lucide-react";
-import { LoginForm } from "@/components/auth/login-form";
+import { RegisterForm } from "@/components/auth/register-form";
 
-export default function LoginPage() {
+export default function RegisterPage() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background p-4">
       <div className="w-full max-w-md">
@@ -10,9 +10,9 @@ export default function LoginPage() {
             <Bot className="h-10 w-10 text-primary-foreground" />
           </div>
           <h1 className="text-3xl font-bold text-foreground">VentaInteligente</h1>
-          <p className="text-muted-foreground">Welcome back! Please login to your account.</p>
+          <p className="text-muted-foreground">Crea una cuenta para empezar.</p>
         </div>
-        <LoginForm />
+        <RegisterForm />
       </div>
     </div>
   );

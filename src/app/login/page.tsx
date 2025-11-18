@@ -1,0 +1,19 @@
+import { Bot } from "lucide-react";
+import { LoginForm } from "@/components/auth/login-form";
+
+export default function LoginPage() {
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-background p-4">
+      <div className="w-full max-w-md">
+        <div className="mb-8 flex flex-col items-center">
+          <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-primary">
+            <Bot className="h-10 w-10 text-primary-foreground" />
+          </div>
+          <h1 className="text-3xl font-bold text-foreground">VentaInteligente</h1>
+          <p className="text-muted-foreground">¡Bienvenido de nuevo! Por favor, inicia sesión en tu cuenta.</p>
+        </div>
+        <LoginForm />
+      </div>
+    </div>
+  );
+}
