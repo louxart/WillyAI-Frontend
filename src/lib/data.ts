@@ -6,51 +6,51 @@ export const mockUser = {
 };
 
 export const mockProducts: Product[] = [
-  { id: 'PROD-001', name: 'Laptop Pro', category: 'Electronics', price: 1200.00, stock: 50 },
-  { id: 'PROD-002', name: 'Smartphone X', category: 'Electronics', price: 800.00, stock: 150 },
-  { id: 'PROD-003', name: 'Office Chair', category: 'Furniture', price: 150.00, stock: 75 },
-  { id: 'PROD-004', name: 'Coffee Mug', category: 'Kitchenware', price: 15.00, stock: 300 },
-  { id: 'PROD-005', name: 'Wireless Mouse', category: 'Accessories', price: 40.00, stock: 200 },
-  { id: 'PROD-006', name: 'Mechanical Keyboard', category: 'Accessories', price: 120.00, stock: 90 },
-  { id: 'PROD-007', name: 'Desk Lamp', category: 'Furniture', price: 60.00, stock: 110 },
-  { id: 'PROD-008', name: 'Notebook Set', category: 'Office Supplies', price: 25.00, stock: 500 },
+  { id: 'PROD-001', name: 'Huevo (docena)', category: 'Básicos', price: 40.00, stock: 100 },
+  { id: 'PROD-002', name: 'Azúcar (kg)', category: 'Básicos', price: 35.00, stock: 200 },
+  { id: 'PROD-003', name: 'Arroz (kg)', category: 'Básicos', price: 28.00, stock: 150 },
+  { id: 'PROD-004', name: 'Leche (litro)', category: 'Lácteos', price: 25.00, stock: 80 },
+  { id: 'PROD-005', name: 'Pan de caja', category: 'Panadería', price: 45.00, stock: 60 },
+  { id: 'PROD-006', name: 'Frijol (kg)', category: 'Granos', price: 30.00, stock: 120 },
+  { id: 'PROD-007', name: 'Aceite (litro)', category: 'Básicos', price: 50.00, stock: 90 },
+  { id: 'PROD-008', name: 'Café soluble (frasco)', category: 'Bebidas', price: 90.00, stock: 70 },
 ];
 
 export const mockSales: Sale[] = [
   { 
     id: 'SALE-001', 
-    customerName: 'John Doe',
-    total: 1240.00, 
+    customerName: 'Juan Pérez',
+    total: 65.00, 
     date: new Date(),
-    items: [{ product: mockProducts[0], quantity: 1 }, { product: mockProducts[4], quantity: 1 }] 
+    items: [{ product: mockProducts[0], quantity: 1 }, { product: mockProducts[3], quantity: 1 }] 
   },
   { 
     id: 'SALE-002', 
-    customerName: 'Jane Smith',
-    total: 800.00, 
+    customerName: 'Maria García',
+    total: 35.00, 
     date: new Date(),
     items: [{ product: mockProducts[1], quantity: 1 }]
   },
   { 
     id: 'SALE-003', 
-    customerName: 'Peter Jones',
-    total: 165.00, 
+    customerName: 'Carlos López',
+    total: 73.00, 
     date: new Date(new Date().getTime() - 2 * 60 * 60 * 1000), // 2 hours ago
-    items: [{ product: mockProducts[2], quantity: 1 }, { product: mockProducts[3], quantity: 1 }] 
+    items: [{ product: mockProducts[2], quantity: 1 }, { product: mockProducts[4], quantity: 1 }] 
   },
   { 
     id: 'SALE-004', 
-    customerName: 'Mary Williams',
-    total: 145.00, 
+    customerName: 'Ana Martinez',
+    total: 80.00, 
     date: new Date(new Date().getTime() - 5 * 60 * 60 * 1000), // 5 hours ago
-    items: [{ product: mockProducts[5], quantity: 1 }, { product: mockProducts[7], quantity: 1 }] 
+    items: [{ product: mockProducts[5], quantity: 1 }, { product: mockProducts[6], quantity: 1 }] 
   },
    { 
     id: 'SALE-005', 
-    customerName: 'David Brown',
-    total: 60.00, 
+    customerName: 'Luis Hernandez',
+    total: 90.00, 
     date: new Date(new Date().getTime() - 24 * 60 * 60 * 1000), // Yesterday
-    items: [{ product: mockProducts[6], quantity: 1 }] 
+    items: [{ product: mockProducts[7], quantity: 1 }] 
   },
 ];
 

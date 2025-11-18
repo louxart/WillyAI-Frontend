@@ -12,15 +12,15 @@ import { mockProducts } from "@/lib/data";
 
 const initialInput = {
   salesPredictions: {
-    'Laptop Pro': 30,
-    'Smartphone X': 100,
-    'Office Chair': 50,
-    'Coffee Mug': 200,
+    'Huevo (docena)': 80,
+    'Azúcar (kg)': 150,
+    'Arroz (kg)': 120,
+    'Leche (litro)': 70,
   },
   currentInventoryLevels: Object.fromEntries(mockProducts.map(p => [p.name, p.stock])),
-  storageCapacity: 5000,
-  holdingCostPercentage: 5,
-  stockoutCost: 50,
+  storageCapacity: 1000,
+  holdingCostPercentage: 3,
+  stockoutCost: 20,
 };
 
 export function InventoryOptimizationClient() {
@@ -45,27 +45,27 @@ export function InventoryOptimizationClient() {
       <div className="lg:col-span-1">
         <Card>
           <CardHeader>
-            <CardTitle>Optimization Parameters</CardTitle>
-            <CardDescription>Current business parameters for optimization.</CardDescription>
+            <CardTitle>Parámetros de Optimización</CardTitle>
+            <CardDescription>Parámetros actuales del negocio para la optimización.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="capacity">Storage Capacity</Label>
+              <Label htmlFor="capacity">Capacidad de Almacenamiento</Label>
               <Input id="capacity" defaultValue={initialInput.storageCapacity} disabled />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="holdingCost">Holding Cost (%)</Label>
+              <Label htmlFor="holdingCost">Costo de Mantenimiento (%)</Label>
               <Input id="holdingCost" defaultValue={initialInput.holdingCostPercentage} disabled />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="stockoutCost">Stockout Cost ($)</Label>
+              <Label htmlFor="stockoutCost">Costo de Agotado ($)</Label>
               <Input id="stockoutCost" defaultValue={initialInput.stockoutCost} disabled />
             </div>
             <Button onClick={handleOptimize} disabled={loading} className="w-full">
               {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <BrainCircuit className="mr-2 h-4 w-4" />}
-              {loading ? "Optimizing..." : "Generate Recommendations"}
+              {loading ? "Optimizando..." : "Generar Recomendaciones"}
             </Button>
-             <p className="text-xs text-center text-muted-foreground pt-2">Note: Input data is pre-filled for demonstration.</p>
+             <p className="text-xs text-center text-muted-foreground pt-2">Nota: Los datos de entrada están pre-rellenados para la demostración.</p>
           </CardContent>
         </Card>
       </div>
@@ -73,9 +73,9 @@ export function InventoryOptimizationClient() {
       <div className="lg:col-span-2">
         <Card className="h-full">
           <CardHeader>
-            <CardTitle>AI Inventory Recommendations</CardTitle>
+            <CardTitle>Recomendaciones de Inventario IA</CardTitle>
             <CardDescription>
-              {recommendations ? "Optimal stock levels to minimize costs and maximize profit." : "Results will appear here."}
+              {recommendations ? "Niveles de stock óptimos para minimizar costos y maximizar ganancias." : "Los resultados aparecerán aquí."}
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -99,7 +99,7 @@ export function InventoryOptimizationClient() {
                     <CardHeader className="flex flex-row items-center gap-4 space-y-0">
                       <div className="grid gap-1">
                         <CardTitle>{product}</CardTitle>
-                        <CardDescription>Recommendation</CardDescription>
+                        <CardDescription>Recomendación</CardDescription>
                       </div>
                     </CardHeader>
                     <CardContent>
@@ -115,8 +115,8 @@ export function InventoryOptimizationClient() {
             {!loading && !recommendations && (
               <div className="flex h-[400px] flex-col items-center justify-center text-center text-muted-foreground">
                 <Warehouse className="h-16 w-16" />
-                <p className="mt-4 font-semibold">Ready to optimize?</p>
-                <p>Click "Generate Recommendations" to get started.</p>
+                <p className="mt-4 font-semibold">¿Listo para optimizar?</p>
+                <p>Haz clic en "Generar Recomendaciones" para empezar.</p>
               </div>
             )}
           </CardContent>

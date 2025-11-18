@@ -6,7 +6,6 @@ import {
   LayoutDashboard,
   LogOut,
   ShoppingBag,
-  DollarSign,
   BrainCircuit,
   Warehouse,
   User,
@@ -60,34 +59,34 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <SidebarMenuButton asChild tooltip="New Sale">
+              <SidebarMenuButton asChild tooltip="Nueva Venta">
                 <Link href="/dashboard/sales/new">
                   <PlusCircle />
-                  <span>New Sale</span>
+                  <span>Nueva Venta</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <SidebarMenuButton asChild tooltip="Products">
+              <SidebarMenuButton asChild tooltip="Productos">
                 <Link href="/dashboard/products">
                   <ShoppingBag />
-                  <span>Products</span>
+                  <span>Productos</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
              <SidebarMenuItem>
-              <SidebarMenuButton asChild tooltip="Predictive Sales">
+              <SidebarMenuButton asChild tooltip="Ventas Predictivas">
                 <Link href="/dashboard/predictive-sales">
                   <BrainCircuit />
-                  <span>Predictive Sales</span>
+                  <span>Ventas Predictivas</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <SidebarMenuButton asChild tooltip="Inventory Optimization">
+              <SidebarMenuButton asChild tooltip="Optimizar Inventario">
                 <Link href="/dashboard/inventory-optimization">
                   <Warehouse />
-                  <span>Inventory Opt.</span>
+                  <span>Optimizar Inventario</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
@@ -96,10 +95,10 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
         <SidebarFooter className="p-4">
           <SidebarMenu>
             <SidebarMenuItem>
-              <SidebarMenuButton asChild tooltip="Logout">
+              <SidebarMenuButton asChild tooltip="Cerrar Sesión">
                 <Link href="/">
                   <LogOut />
-                  <span>Logout</span>
+                  <span>Cerrar Sesión</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
@@ -133,11 +132,11 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
             <DropdownMenuContent align="end">
               <DropdownMenuLabel>{mockUser.name}</DropdownMenuLabel>
               <DropdownMenuSeparator />
-              <DropdownMenuItem><User className="mr-2"/> Profile</DropdownMenuItem>
-              <DropdownMenuItem><Settings className="mr-2"/> Settings</DropdownMenuItem>
+              <DropdownMenuItem><User className="mr-2"/> Perfil</DropdownMenuItem>
+              <DropdownMenuItem><Settings className="mr-2"/> Ajustes</DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem asChild>
-                <Link href="/"><LogOut className="mr-2"/> Logout</Link>
+                <Link href="/"><LogOut className="mr-2"/> Cerrar Sesión</Link>
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>

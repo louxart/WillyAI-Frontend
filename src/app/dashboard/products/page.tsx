@@ -8,10 +8,11 @@ import { Circle, PlusCircle } from "lucide-react";
 export default function ProductsPage() {
   const getCategoryVariant = (category: string) => {
     switch (category.toLowerCase()) {
-      case 'electronics': return 'default';
-      case 'furniture': return 'secondary';
-      case 'accessories': return 'outline';
-      default: return 'destructive';
+      case 'básicos': return 'default';
+      case 'lácteos': return 'secondary';
+      case 'panadería': return 'outline';
+      case 'granos': return 'destructive';
+      default: return 'default';
     }
   };
 
@@ -19,31 +20,31 @@ export default function ProductsPage() {
     <div className="flex flex-col gap-8">
       <div className="flex items-center justify-between">
         <header>
-          <h1 className="text-3xl font-bold tracking-tight">Products</h1>
-          <p className="text-muted-foreground">Manage your product inventory.</p>
+          <h1 className="text-3xl font-bold tracking-tight">Productos</h1>
+          <p className="text-muted-foreground">Gestiona el inventario de tus productos.</p>
         </header>
         <Button>
           <PlusCircle className="mr-2 h-4 w-4" />
-          Add Product
+          Añadir Producto
         </Button>
       </div>
 
       <Card>
         <CardHeader>
-          <CardTitle>Product List</CardTitle>
-          <CardDescription>All available products in your store.</CardDescription>
+          <CardTitle>Lista de Productos</CardTitle>
+          <CardDescription>Todos los productos disponibles en tu tienda.</CardDescription>
         </CardHeader>
         <CardContent>
           <Table>
             <TableHeader>
               <TableRow>
                 <TableHead className="hidden w-[100px] sm:table-cell">
-                  <span className="sr-only">Status</span>
+                  <span className="sr-only">Estado</span>
                 </TableHead>
-                <TableHead>Name</TableHead>
-                <TableHead>Category</TableHead>
+                <TableHead>Nombre</TableHead>
+                <TableHead>Categoría</TableHead>
                 <TableHead className="hidden md:table-cell">Stock</TableHead>
-                <TableHead className="text-right">Price</TableHead>
+                <TableHead className="text-right">Precio</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
