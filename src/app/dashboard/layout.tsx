@@ -45,7 +45,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
         <SidebarHeader className="p-4">
           <Link href="/dashboard" className="flex items-center gap-2">
             <Bot className="h-8 w-8 text-sidebar-primary" />
-            <span className="text-lg font-semibold text-sidebar-foreground">VentaInteligente</span>
+            <span className="text-lg font-semibold text-sidebar-foreground">WillyAI</span>
           </Link>
         </SidebarHeader>
         <SidebarContent>

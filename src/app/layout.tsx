@@ -3,8 +3,8 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'VentaInteligente',
-  description: 'Sistema de punto de venta con predictivo de ventas.',
+  title: 'WillyAI',
+  description: 'Tu asistente de ventas inteligente.',
 };
 
 export default function RootLayout({
