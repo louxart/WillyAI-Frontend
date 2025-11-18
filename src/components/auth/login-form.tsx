@@ -3,8 +3,7 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { useFormState } from "react-dom";
-import { useEffect } from "react";
+import { useActionState, useEffect } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { login } from "@/lib/actions";
 
@@ -34,7 +33,7 @@ const initialState = {
 
 export function LoginForm() {
   const { toast } = useToast();
-  const [state, formAction] = useFormState(login, initialState);
+  const [state, formAction] = useActionState(login, initialState);
 
   const form = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
