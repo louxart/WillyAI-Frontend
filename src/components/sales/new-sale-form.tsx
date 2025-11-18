@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import type { Product, SaleItem } from "@/lib/types";
 import { mockProducts } from "@/lib/data";
 import { Button } from "@/components/ui/button";
@@ -9,13 +9,18 @@ import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Plus, Minus, X, CreditCard, Search } from "lucide-react";
+import { Plus, Minus, X, CreditCard, Search, ShoppingBag } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 export function NewSaleForm() {
   const [cart, setCart] = useState<SaleItem[]>([]);
   const [search, setSearch] = useState("");
   const { toast } = useToast();
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   const addToCart = (product: Product) => {
     setCart((prevCart) => {
@@ -147,7 +152,7 @@ export function NewSaleForm() {
                 </Table>
               </ScrollArea>
             ) : (
-              <div className="flex h-[400px] flex-col items-center justify-center text-center text-muted-foreground">
+             isClient && <div className="flex h-[400px] flex-col items-center justify-center text-center text-muted-foreground">
                 <ShoppingBag className="h-16 w-16" />
                 <p className="mt-4">Your cart is empty.</p>
                 <p>Click on products to add them.</p>
