@@ -33,7 +33,7 @@ const initialState = {
 
 export function LoginForm() {
   const { toast } = useToast();
-  const [state, formAction] = useActionState(login, initialState);
+  const [state, formAction, isPending] = useActionState(login, initialState);
 
   const form = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
@@ -57,7 +57,7 @@ export function LoginForm() {
     <Card>
       <CardContent className="p-6">
         <Form {...form}>
-          <form action={formAction} className="space-y-6">
+          <form onSubmit={form.handleSubmit(formAction)} className="space-y-6">
             <FormField
               control={form.control}
               name="email"
@@ -84,9 +84,9 @@ export function LoginForm() {
                 </FormItem>
               )}
             />
-            <Button type="submit" className="w-full" disabled={form.formState.isSubmitting}>
+            <Button type="submit" className="w-full" disabled={isPending}>
               <LogIn className="mr-2 h-4 w-4" />
-              {form.formState.isSubmitting ? "Logging in..." : "Login"}
+              {isPending ? "Logging in..." : "Login"}
             </Button>
           </form>
         </Form>

@@ -5,11 +5,11 @@ import { z } from "zod";
 
 const loginSchema = z.object({
   email: z.string().email(),
-  password: z.string().min(6),
+  password: z.string().min(1),
 });
 
-export async function login(formData: FormData) {
-  const values = Object.fromEntries(formData.entries());
+// The first argument is the previous state. We're not using it here.
+export async function login(prevState: { error: string }, values: unknown) {
   const parsed = loginSchema.safeParse(values);
 
   if (!parsed.success) {
